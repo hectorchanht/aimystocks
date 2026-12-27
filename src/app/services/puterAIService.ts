@@ -8,7 +8,7 @@ const CURRENT_DATE = new Date().toLocaleDateString('en-US', {
   day: 'numeric'
 });
 
-interface MarketData {
+export interface MarketData {
   symbol: string;
   currentPrice: number;
   change: number;
@@ -138,7 +138,7 @@ Focus on CURRENT market conditions and recent developments, not historical purch
 };
 
 // Function to fetch latest market data from Finnhub
-const fetchMarketData = async (symbols: string[]): Promise<MarketData[]> => {
+export const fetchMarketData = async (symbols: string[]): Promise<MarketData[]> => {
   try {
     // Note: API key is handled server-side via Next.js API routes
     // No client-side API key needed for market data fetching

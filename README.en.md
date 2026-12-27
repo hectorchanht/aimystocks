@@ -17,10 +17,10 @@ Ever wondered if your stock portfolio is actually making sense? **AImySTOCKS** i
 
 ### ✨ The Magic
 
-- 🤖 **Triple AI Power**: Choose between ChatGPT, Google Gemini, or xAI Grok
+- 🤖 **Your Choice of AI**: Puter by default (no key needed), or ChatGPT, Google Gemini or xAI Grok with your own key
 - 🌍 **Speak Your Language**: Get analysis in 12 languages (English, Spanish, French, German, Italian, Portuguese, Chinese, Japanese, Korean, Arabic, Russian, Hindi)
 - 💡 **Smart Insights**: Structured breakdown with key insights and recommendations
-- 🔒 **Privacy First**: Everything stays in your browser - no backend, no tracking
+- 🔒 **Privacy First**: No tracking; an analysis goes from your browser straight to the AI you picked
 - 💾 **Never Lose Data**: Auto-saves to localStorage, survives page refreshes
 - 🎨 **Beautiful UI**: Futuristic, minimalistic design with smooth interactions
 
@@ -30,8 +30,8 @@ Ever wondered if your stock portfolio is actually making sense? **AImySTOCKS** i
 
 ```
 1. Add your stocks (AAPL, TSLA, GOOGL...)
-2. Pick your AI assistant (ChatGPT/Gemini/Grok)
-3. Enter your API key
+2. Pick your AI provider (Puter by default, or Gemini/Grok/ChatGPT)
+3. Enter your API key (not needed for Puter)
 4. Choose your language
 5. Hit "Analyze Portfolio"
 6. Get professional insights in seconds! 💥
@@ -44,7 +44,7 @@ Ever wondered if your stock portfolio is actually making sense? **AImySTOCKS** i
 ### Prerequisites
 
 - Node.js 18+ installed
-- An API key from one of:
+- Optional, to use a provider other than Puter, an API key from one of:
   - [OpenAI](https://platform.openai.com/) (ChatGPT)
   - [Google AI Studio](https://makersuite.google.com/) (Gemini)
   - [xAI](https://x.ai/) (Grok)
@@ -76,7 +76,7 @@ Open [http://localhost:3000](http://localhost:3000) and start analyzing!
 - **Instant Updates**: See your portfolio in real-time
 
 ### 🤖 AI Analysis
-- **Three AI Services**: ChatGPT (fast), Gemini (smart), Grok (witty)
+- **Four AI Providers**: Puter (default, no key), ChatGPT, Gemini, Grok; each keeps its own last answer
 - **Structured Output**:
   - 📝 Full detailed analysis
   - 💡 Key insights (numbered & highlighted)
@@ -93,7 +93,7 @@ Open [http://localhost:3000](http://localhost:3000) and start analyzing!
 ### 💾 Data Persistence
 - **Auto-Save**: Every change saved instantly
 - **LocalStorage**: No backend needed
-- **Privacy**: Your data never leaves your browser
+- **Privacy**: Your portfolio is sent only to the AI provider you picked, when you press Analyze
 
 ---
 
@@ -146,8 +146,8 @@ Comprehensive docs for developers:
 
 - ✅ **No Backend**: Everything runs in your browser
 - ✅ **No Tracking**: Zero analytics, zero cookies
-- ✅ **API Keys**: Stored locally, never sent to our servers
-- ✅ **Your Data**: Stays on your device, always
+- ✅ **API Keys**: Stored in your browser, sent only to the provider they belong to, never to our servers
+- ✅ **Your Data**: Stored on your device; an analysis sends your portfolio to the provider you picked, and tickers go to our price lookup
 
 ---
 

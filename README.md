@@ -17,10 +17,10 @@
 
 ### ✨ 神奇之處
 
-- 🤖 **三重 AI 動力**：可選 ChatGPT、Google Gemini 或 xAI Grok
+- 🤖 **AI 任你選**：預設 Puter（無須 key），亦可用自己的 key 選 ChatGPT、Google Gemini 或 xAI Grok
 - 🌍 **說你的語言**：以 12 種語言取得分析（英文、西班牙文、法文、德文、意大利文、葡萄牙文、中文、日文、韓文、阿拉伯文、俄文、印地文）
 - 💡 **智能分析**：結構化拆解，附重點分析及建議
-- 🔒 **私隱至上**：一切留在你的瀏覽器，沒有 backend，沒有追蹤
+- 🔒 **私隱至上**：沒有追蹤；分析由你的瀏覽器直接送往你所選的 AI
 - 💾 **資料永不遺失**：自動儲存至 localStorage，重新整理頁面後仍在
 - 🎨 **精美 UI**：富未來感的極簡設計，互動流暢
 
@@ -30,8 +30,8 @@
 
 ```
 1. 加入你的股票（AAPL、TSLA、GOOGL...）
-2. 選擇 AI 助手（ChatGPT/Gemini/Grok）
-3. 輸入你的 API key
+2. 選擇 AI provider（預設 Puter，或 Gemini/Grok/ChatGPT）
+3. 輸入你的 API key（Puter 無須）
 4. 選擇語言
 5. 按下「Analyze Portfolio」
 6. 數秒內取得專業分析！💥
@@ -44,7 +44,7 @@
 ### 事前準備
 
 - 已安裝 Node.js 18+
-- 以下其中一家的 API key：
+- 可選：如不用 Puter，須有以下其中一家的 API key：
   - [OpenAI](https://platform.openai.com/)（ChatGPT）
   - [Google AI Studio](https://makersuite.google.com/)（Gemini）
   - [xAI](https://x.ai/)（Grok）
@@ -76,7 +76,7 @@ npm run dev
 - **即時更新**：即時查看你的投資組合
 
 ### 🤖 AI 分析
-- **三種 AI 服務**：ChatGPT（快速）、Gemini（聰明）、Grok（風趣）
+- **四個 AI provider**：Puter（預設，無須 key）、ChatGPT、Gemini、Grok；各自保留最近一次答案
 - **結構化輸出**：
   - 📝 完整詳細分析
   - 💡 重點分析（附編號並突出顯示）
@@ -93,7 +93,7 @@ npm run dev
 ### 💾 資料保存
 - **自動儲存**：每次更改即時儲存
 - **LocalStorage**：無須 backend
-- **私隱**：你的資料絕不離開瀏覽器
+- **私隱**：按下 Analyze 時，投資組合只會送往你所選的 AI provider
 
 ---
 
@@ -146,8 +146,8 @@ npm run dev
 
 - ✅ **沒有 backend**：一切在你的瀏覽器內運行
 - ✅ **沒有追蹤**：零 analytics，零 cookies
-- ✅ **API key**：儲存於本機，絕不傳送至我們的伺服器
-- ✅ **你的資料**：永遠留在你的裝置上
+- ✅ **API key**：儲存於你的瀏覽器，只送往所屬 provider，絕不傳送至我們的伺服器
+- ✅ **你的資料**：儲存於你的裝置；分析時投資組合送往你所選的 provider，股票代號則用於我們的報價查詢
 
 ---
 

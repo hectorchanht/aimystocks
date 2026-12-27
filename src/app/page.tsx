@@ -7,8 +7,9 @@ import AnalysisDisplay from './components/AnalysisDisplay';
 import LoadingSkeleton from './components/LoadingSkeleton';
 import PortfolioInput from './components/PortfolioInput';
 import PortfolioList from './components/PortfolioList';
-import { analyzePortfolioWithPuter } from './services/puterAIService';
-import { isAnalyzingAtom, resultAtom, stocksAtom } from './store/atoms';
+import { analyzeWith } from './services/analyze';
+import { providerOf } from './services/providers';
+import { isAnalyzingAtom, providerAtom, resultAtoms, stocksAtom } from './store/atoms';
 import { AIConfig, AnalysisResult, Stock } from './types';
 
 
@@ -65,7 +66,9 @@ const Banner = () =>
 
 export default function Home() {
   const [stocks, setStocks] = useAtom(stocksAtom);
-  const [result, setResult] = useAtom<AnalysisResult>(resultAtom);
+  const [picked] = useAtom(providerAtom);
+  const provider = providerOf(picked);
+  const [result, setResult] = useAtom<AnalysisResult>(resultAtoms[provider.id]);
   const [isAnalyzing, setIsAnalyzing] = useAtom(isAnalyzingAtom);
 
   const addStock = (stock: Omit<Stock, 'id'>) => {
@@ -79,8 +82,9 @@ export default function Home() {
 
   const handleAnalyze = async (config: AIConfig) => {
     setIsAnalyzing(true);
+    setResult({ analysis: '' });
     try {
-      const analysis = await analyzePortfolioWithPuter(stocks, config);
+      const analysis = await analyzeWith(stocks, config);
       setResult(analysis);
     } finally {
       setIsAnalyzing(false);
@@ -97,7 +101,7 @@ export default function Home() {
         <PortfolioInput onAddStock={addStock} />
         <hr className="my-4" />
         <AISelector onAnalyze={handleAnalyze} />
-        {isAnalyzing ? <LoadingSkeleton /> : <AnalysisDisplay result={result} />}
+        {isAnalyzing ? <LoadingSkeleton /> : <AnalysisDisplay result={result} provider={provider} />}
       </main>
     </div>
   );

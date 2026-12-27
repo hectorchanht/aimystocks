@@ -1,19 +1,18 @@
 'use client';
 
 import React from 'react';
+import { ProviderInfo } from '../services/providers';
 import { AnalysisResult } from '../types';
 
 interface Props {
   result: AnalysisResult;
+  provider: ProviderInfo;
 }
 
 // Helper function to convert markdown to HTML with better styling
 const formatMarkdown = (text: string): string => {
-  let html = text;
-
-  // if (!html || !html.hasOwnProperty('replace')) {
-  //   return '';
-  // }
+  // The answer is model output: show any HTML in it as text, never run it
+  let html = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
   // Headers (##, ###)
   html = html.replace(/^### (.*$)/gim, '<h3 class="text-lg font-bold mt-6 mb-3  flex items-center gap-2"><span class="w-1 h-6 bg-blue-500 rounded"></span>$1</h3>');
@@ -41,9 +40,9 @@ const formatMarkdown = (text: string): string => {
   return html;
 };
 
-const AnalysisDisplay: React.FC<Props> = ({ result }) => {
+const AnalysisDisplay: React.FC<Props> = ({ result, provider }) => {
   if (result.error) {
-    return <div className="analysis error p-4 bg-red-100 rounded my-4 text-red-700">Error: {result.error}</div>;
+    return <div className="analysis error p-4 bg-red-100 rounded my-4 text-red-700 break-words" role="alert">{provider.label} error: {result.error}</div>;
   }
 
   if (!result.analysis) {
@@ -97,15 +96,18 @@ const AnalysisDisplay: React.FC<Props> = ({ result }) => {
       )}
 
       {/* Main Analysis */}
-      <div className="analysis p-6 rounded-lg border shadow-sm text-white">
+      <div className="analysis p-6 rounded-lg border shadow-sm">
         <div className="flex items-center justify-center gap-3 mb-6">
           <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
           </svg>
-          <h2 className="text-2xl font-bold text-white">AI Analysis Report</h2>
+          <h2 className="text-2xl font-bold">AI Analysis Report</h2>
         </div>
+        <p className="-mt-4 mb-6 text-center text-sm opacity-80">
+          Answered by {provider.label}{provider.model && ` (${provider.model})`}
+        </p>
         <div
-          className="analysis-content leading-relaxed text-white"
+          className="analysis-content leading-relaxed"
           dangerouslySetInnerHTML={{ __html: formatMarkdown(result.analysis) }}
         />
       </div>
