@@ -1,163 +1,165 @@
-# 📚 AImySTOCKS Documentation
+# 📚 AImySTOCKS 文件
 
-Welcome to the **AImySTOCKS** documentation! This project provides AI-powered stock portfolio analysis using **Puter.js** for free AI analysis and **Alpha Vantage** for real-time market data.
+**[繁體中文](README.md) | [English](README.en.md)**
 
-## 🚀 Quick Start
+歡迎閱讀 **AImySTOCKS** 文件！此項目提供由 AI 驅動的股票投資組合分析，以 **Puter.js** 提供免費 AI 分析，並以 **Alpha Vantage** 提供即時市場數據。
 
-1. **No API Keys Required** for AI analysis (powered by Puter.js)
-2. **Optional**: Add Alpha Vantage API key for enhanced market data
-3. **Add your stocks** and click "Analyze Portfolio"
-4. **Get AI insights** in your preferred language
+## 🚀 快速開始
 
-## 🎯 Current Tech Stack
+1. AI 分析**無須 API key**（由 Puter.js 驅動）
+2. **可選**：加入 Alpha Vantage API key，以取得更完整的市場數據
+3. **加入你的股票**，然後按「Analyze Portfolio」
+4. 以你偏好的語言**取得 AI 分析**
 
-### Core Technologies
-- **Next.js 15** with App Router
-- **React** with TypeScript
-- **Tailwind CSS** for styling
-- **Jotai** for state management
+## 🎯 現時 Tech Stack
 
-### AI & Data Services
-- **Puter.js** - Free AI analysis (GPT-5 nano)
-- **Alpha Vantage** - Real-time market data (API key optional)
-- **Yahoo Finance** - Historical stock charts (no API key needed)
+### 核心技術
+- **Next.js 15**，配備 App Router
+- **React**，配合 TypeScript
+- **Tailwind CSS**，用於 styling
+- **Jotai**，用於 state management
 
-### Features
-- ✅ **Free AI Analysis** - No API keys required
-- ✅ **Real-time Market Data** - Alpha Vantage integration
-- ✅ **Multi-language Support** - 12 languages
-- ✅ **Modern UI/UX** - Responsive design
-- ✅ **Privacy-focused** - Local storage only
+### AI 及數據服務
+- **Puter.js** - 免費 AI 分析（GPT-5 nano）
+- **Alpha Vantage** - 即時市場數據（API key 可選）
+- **Yahoo Finance** - 歷史股價圖表（無須 API key）
 
-## 📚 Documentation Sections
+### 功能
+- ✅ **免費 AI 分析** - 無須 API key
+- ✅ **即時市場數據** - 已整合 Alpha Vantage
+- ✅ **多語言支援** - 12 種語言
+- ✅ **現代 UI/UX** - Responsive design
+- ✅ **注重私隱** - 只使用本機儲存
+
+## 📚 文件章節
 
 1. **[ARCHITECTURE.md](./ARCHITECTURE.md)**
-   - Project structure overview
-   - Component hierarchy
-   - Data flow diagrams
+   - 項目結構概覽
+   - Component 層級
+   - Data flow 圖
    - State management patterns
-   - API integration details
-   - Design system guidelines
+   - API 整合詳情
+   - Design system 指引
 
 2. **[IMPLEMENTATION_GUIDE.md](./IMPLEMENTATION_GUIDE.md)**
-   - Step-by-step development guide
-   - How to add new features
-   - Common tasks and solutions
-   - Code examples and templates
+   - 逐步開發指南
+   - 如何加入新功能
+   - 常見工作及解決方法
+   - Code 範例及 template
    - Best practices
 
 3. **[FEATURES.md](./FEATURES.md)**
-   - Complete feature list
-   - UI/UX features
-   - Technical specifications
-   - Current tech stack overview
+   - 完整功能列表
+   - UI/UX 功能
+   - 技術規格
+   - 現時 tech stack 概覽
 
 4. **[PUTER_INTEGRATION.md](./PUTER_INTEGRATION.md)**
-   - Puter.js setup and integration
-   - Alpha Vantage API integration
-   - Response format handling
-   - Troubleshooting guide
+   - Puter.js 設定及整合
+   - Alpha Vantage API 整合
+   - Response 格式處理
+   - 疑難排解指南
 
-## 🛠️ Setup & Configuration
+## 🛠️ 安裝及設定
 
-### Prerequisites
+### 事前準備
 - Node.js 18+
-- npm or yarn
-- Basic understanding of React/Next.js
+- npm 或 yarn
+- 對 React/Next.js 有基本認識
 
-### Installation
+### 安裝
 ```bash
-# Clone the repository
+# Clone 此 repository
 git clone <repository-url>
 cd aimystocks
 
-# Install dependencies
+# 安裝 dependencies
 npm install
 
-# Start development server
+# 啟動 development server
 npm run dev
 ```
 
-### Optional Configuration
+### 可選設定
 ```bash
-# .env file (optional)
+# .env 檔案（可選）
 ALPHAVANTAGE_API_KEY=your_alpha_vantage_api_key_here
 ```
 
-## 🌟 Key Features
+## 🌟 主要功能
 
-### Free AI Analysis
-- **Puter.js Integration** - No API keys required
-- **GPT-5 Nano** - High-quality AI analysis
-- **Structured Output** - Analysis, insights, and recommendations
-- **Multi-language Support** - 12 languages available
+### 免費 AI 分析
+- **整合 Puter.js** - 無須 API key
+- **GPT-5 Nano** - 高質素 AI 分析
+- **結構化輸出** - 分析、重點及建議
+- **多語言支援** - 提供 12 種語言
 
-### Real-time Market Data
-- **Alpha Vantage API** - Professional financial data
-- **Live Stock Prices** - Current market data for all holding
-- **Rate Limited** - 5 calls per minute for free tier
-- **Fallback Strategy** - Graceful degradation if API fails
+### 即時市場數據
+- **Alpha Vantage API** - 專業財經數據
+- **即時股價** - 所有持股的現時市場數據
+- **Rate limit** - 免費 tier 每分鐘 5 次呼叫
+- **Fallback 策略** - API 失敗時 graceful degradation
 
-### Historical Stock Charts
-- **Yahoo Finance API** - Free historical data
-- **Interactive Charts** - Customizable date ranges
-- **OHLCV Data** - Open, High, Low, Close, Volume
-- **No API Key Required** - Completely free
+### 歷史股價圖表
+- **Yahoo Finance API** - 免費歷史數據
+- **互動圖表** - 可自訂日期範圍
+- **OHLCV 數據** - 開市、最高、最低、收市、成交量
+- **無須 API key** - 完全免費
 
-## 🎨 User Experience
+## 🎨 使用體驗
 
-### Simple Workflow
-1. Add stocks to portfolio
-2. Click "Analyze Portfolio"
-3. Get AI insights with current market data
-4. View results in preferred language
+### 簡單流程
+1. 將股票加入投資組合
+2. 按「Analyze Portfolio」
+3. 取得結合現時市場數據的 AI 分析
+4. 以偏好語言查看結果
 
-### No Configuration Required
-- Zero setup for basic functionality
-- Optional API key for enhanced market data
-- All data stored locally for privacy
-- Works offline after initial load
+### 無須設定
+- 基本功能零設定
+- 可選用 API key 以取得更完整的市場數據
+- 所有資料儲存於本機，保障私隱
+- 首次載入後可離線使用
 
-## 📈 Project Status
+## 📈 項目狀態
 
-### ✅ Completed
-- Puter.js AI integration
-- Alpha Vantage market data integration
-- Yahoo Finance stock charts
-- Multi-language support
-- Modern UI/UX design
-- Comprehensive documentation
+### ✅ 已完成
+- Puter.js AI 整合
+- Alpha Vantage 市場數據整合
+- Yahoo Finance 股價圖表
+- 多語言支援
+- 現代 UI/UX 設計
+- 完整文件
 
-### 🔄 Current Focus
-- Code cleanup and optimization
-- Documentation updates
-- Performance improvements
-- User experience enhancements
+### 🔄 現時重點
+- Code 整理及優化
+- 文件更新
+- 效能改善
+- 使用體驗提升
 
-## 🤝 Contributing
+## 🤝 參與貢獻
 
-### Development Guidelines
-- TypeScript for all new code
-- Component-based architecture
-- Jotai for state management
-- Tailwind CSS for styling
-- Comprehensive error handling
+### 開發指引
+- 所有新 code 均用 TypeScript
+- Component-based 架構
+- 以 Jotai 管理 state
+- 以 Tailwind CSS 處理 styling
+- 全面的 error handling
 
-### Documentation Standards
-- Clear headings and sections
-- Table of contents for long docs
-- Code examples with explanations
-- Screenshots where helpful
-- Regular updates for accuracy
+### 文件標準
+- 標題及章節清晰
+- 長文件須附目錄
+- Code 範例須附說明
+- 適當加入截圖
+- 定期更新以保持準確
 
-## 📞 Support
+## 📞 支援
 
-For questions, issues, or contributions:
-- Check existing documentation first
-- Review implementation guides
-- Examine code examples
-- Follow troubleshooting steps
+如有疑問、問題或想參與貢獻：
+- 先查閱現有文件
+- 參閱 implementation guide
+- 細看 code 範例
+- 按疑難排解步驟處理
 
 ---
 
-**Built with ❤️ using modern web technologies for the best user experience!**
+**以 ❤️ 及現代 web 技術製作，力求最佳使用體驗！**

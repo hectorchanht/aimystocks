@@ -1,6 +1,8 @@
 # 🚀 AImySTOCKS
 
-> **Your AI-Powered Stock Portfolio Analyzer** - Get professional-grade insights in 12 languages, powered by ChatGPT, Gemini, or Grok!
+**[繁體中文](README.md) | [English](README.en.md)**
+
+> **由 AI 驅動的股票投資組合分析工具** - 以 12 種語言提供專業級分析，由 ChatGPT、Gemini 或 Grok 驅動！
 
 [![Next.js](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
@@ -9,159 +11,159 @@
 
 ---
 
-## 🎯 What is AImySTOCKS?
+## 🎯 AImySTOCKS 是甚麼？
 
-Ever wondered if your stock portfolio is actually making sense? **AImySTOCKS** is your personal AI financial analyst that breaks down your investments with crystal-clear insights and actionable recommendations - all without leaving your browser!
+可曾想過，你的股票投資組合究竟是否合理？**AImySTOCKS** 是你的個人 AI 財務分析師，為你拆解各項投資，提供清晰透徹的分析及可執行的建議，全程無須離開瀏覽器！
 
-### ✨ The Magic
+### ✨ 神奇之處
 
-- 🤖 **Triple AI Power**: Choose between ChatGPT, Google Gemini, or xAI Grok
-- 🌍 **Speak Your Language**: Get analysis in 12 languages (English, Spanish, French, German, Italian, Portuguese, Chinese, Japanese, Korean, Arabic, Russian, Hindi)
-- 💡 **Smart Insights**: Structured breakdown with key insights and recommendations
-- 🔒 **Privacy First**: Everything stays in your browser - no backend, no tracking
-- 💾 **Never Lose Data**: Auto-saves to localStorage, survives page refreshes
-- 🎨 **Beautiful UI**: Futuristic, minimalistic design with smooth interactions
-
----
-
-## 🎬 Quick Demo
-
-```
-1. Add your stocks (AAPL, TSLA, GOOGL...)
-2. Pick your AI assistant (ChatGPT/Gemini/Grok)
-3. Enter your API key
-4. Choose your language
-5. Hit "Analyze Portfolio"
-6. Get professional insights in seconds! 💥
-```
+- 🤖 **三重 AI 動力**：可選 ChatGPT、Google Gemini 或 xAI Grok
+- 🌍 **說你的語言**：以 12 種語言取得分析（英文、西班牙文、法文、德文、意大利文、葡萄牙文、中文、日文、韓文、阿拉伯文、俄文、印地文）
+- 💡 **智能分析**：結構化拆解，附重點分析及建議
+- 🔒 **私隱至上**：一切留在你的瀏覽器，沒有 backend，沒有追蹤
+- 💾 **資料永不遺失**：自動儲存至 localStorage，重新整理頁面後仍在
+- 🎨 **精美 UI**：富未來感的極簡設計，互動流暢
 
 ---
 
-## 🚀 Getting Started
+## 🎬 快速示範
 
-### Prerequisites
+```
+1. 加入你的股票（AAPL、TSLA、GOOGL...）
+2. 選擇 AI 助手（ChatGPT/Gemini/Grok）
+3. 輸入你的 API key
+4. 選擇語言
+5. 按下「Analyze Portfolio」
+6. 數秒內取得專業分析！💥
+```
 
-- Node.js 18+ installed
-- An API key from one of:
-  - [OpenAI](https://platform.openai.com/) (ChatGPT)
-  - [Google AI Studio](https://makersuite.google.com/) (Gemini)
-  - [xAI](https://x.ai/) (Grok)
+---
 
-### Installation
+## 🚀 開始使用
+
+### 事前準備
+
+- 已安裝 Node.js 18+
+- 以下其中一家的 API key：
+  - [OpenAI](https://platform.openai.com/)（ChatGPT）
+  - [Google AI Studio](https://makersuite.google.com/)（Gemini）
+  - [xAI](https://x.ai/)（Grok）
+
+### 安裝
 
 ```bash
-# Clone the repo
+# Clone 此 repo
 git clone <your-repo-url>
 cd aimystocks
 
-# Install dependencies
+# 安裝 dependencies
 npm install
 
-# Fire it up! 🔥
+# 啟動！🔥
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) and start analyzing!
+開啟 [http://localhost:3000](http://localhost:3000)，即可開始分析！
 
 ---
 
-## 🎨 Features That'll Make You Smile
+## 🎨 令你會心微笑的功能
 
-### 📊 Portfolio Management
-- **Add Stocks**: Ticker, quantity, price, date - done!
-- **Buy/Sell Tracking**: Toggle buttons for transaction types
-- **Collapsible Form**: Keeps your screen clean
-- **Instant Updates**: See your portfolio in real-time
+### 📊 投資組合管理
+- **加入股票**：代號、數量、價格、日期，完成！
+- **買賣追蹤**：以切換按鈕選擇交易類型
+- **可收合表單**：保持畫面整潔
+- **即時更新**：即時查看你的投資組合
 
-### 🤖 AI Analysis
-- **Three AI Services**: ChatGPT (fast), Gemini (smart), Grok (witty)
-- **Structured Output**:
-  - 📝 Full detailed analysis
-  - 💡 Key insights (numbered & highlighted)
-  - ✅ Actionable recommendations (with checkmarks)
-- **Custom Prompts**: Add your own context ("Focus on long-term growth")
-- **Multi-Language**: Get insights in your native language
+### 🤖 AI 分析
+- **三種 AI 服務**：ChatGPT（快速）、Gemini（聰明）、Grok（風趣）
+- **結構化輸出**：
+  - 📝 完整詳細分析
+  - 💡 重點分析（附編號並突出顯示）
+  - ✅ 可執行的建議（附剔號）
+- **自訂 prompt**：加入你自己的 context（「專注長線增長」）
+- **多語言**：以你的母語取得分析
 
-### 🎯 Smart UI
-- **Visual AI Selector**: Click logos, not dropdowns
-- **Color-Coded Sections**: Blue for insights, green for recommendations
-- **Smooth Animations**: Everything feels buttery smooth
-- **Mobile Friendly**: Works great on phones too!
+### 🎯 智能 UI
+- **圖像化 AI 選擇器**：點按 logo，無須下拉選單
+- **顏色分區**：藍色為分析，綠色為建議
+- **流暢動畫**：一切如絲般順滑
+- **支援手機**：在手機上同樣好用！
 
-### 💾 Data Persistence
-- **Auto-Save**: Every change saved instantly
-- **LocalStorage**: No backend needed
-- **Privacy**: Your data never leaves your browser
+### 💾 資料保存
+- **自動儲存**：每次更改即時儲存
+- **LocalStorage**：無須 backend
+- **私隱**：你的資料絕不離開瀏覽器
 
 ---
 
 ## 🏗️ Tech Stack
 
-Built with modern, battle-tested technologies:
+採用現代而久經考驗的技術：
 
-- **[Next.js 15](https://nextjs.org/)** - React framework with App Router
-- **[TypeScript](https://www.typescriptlang.org/)** - Type safety FTW
+- **[Next.js 15](https://nextjs.org/)** - 配備 App Router 的 React framework
+- **[TypeScript](https://www.typescriptlang.org/)** - Type safety 萬歲
 - **[Tailwind CSS 4](https://tailwindcss.com/)** - Utility-first styling
 - **[Jotai](https://jotai.org/)** - Atomic state management
-- **[Axios](https://axios-http.com/)** - HTTP client for AI APIs
+- **[Axios](https://axios-http.com/)** - 用於 AI API 的 HTTP client
 
 ---
 
-## 📖 Documentation
+## 📖 文件
 
-Comprehensive docs for developers:
+供開發者參考的完整文件：
 
-- **[Architecture](./docs/ARCHITECTURE.md)** - System design & data flow
-- **[Implementation Guide](./docs/IMPLEMENTATION_GUIDE.md)** - How to extend & modify
-- **[Features](./docs/FEATURES.md)** - Complete feature list
-- **[Jotai Setup](./docs/JOTAI_SETUP.md)** - State management details
-- **[Insights & Recommendations](./docs/INSIGHTS_RECOMMENDATIONS_UPDATE.md)** - Structured output
-- **[Language Selector](./docs/LANGUAGE_SELECTOR_UPDATE.md)** - Multi-language support
-
----
-
-## 🎨 Design Philosophy
-
-### Typography
-- **Body**: Inter - Clean, modern, readable
-- **Headings**: Space Grotesk - Futuristic, geometric
-
-### Colors
-- **Blue** (#3B82F6) - Insights, primary actions
-- **Green** (#10B981) - Recommendations, success
-- **Red** (#EF4444) - Sell actions, errors
-- **Gray Scale** - Text and borders
-
-### UX Principles
-- **Minimalism**: Only what you need, when you need it
-- **Clarity**: Clear labels, obvious actions
-- **Feedback**: Instant visual feedback on interactions
-- **Accessibility**: Keyboard navigation, semantic HTML
+- **[Architecture](./docs/ARCHITECTURE.md)** - 系統設計及 data flow
+- **[Implementation Guide](./docs/IMPLEMENTATION_GUIDE.md)** - 如何擴充及修改
+- **[Features](./docs/FEATURES.md)** - 完整功能列表
+- **[Jotai Setup](./docs/JOTAI_SETUP.md)** - State management 詳情
+- **[Insights & Recommendations](./docs/INSIGHTS_RECOMMENDATIONS_UPDATE.md)** - 結構化輸出
+- **[Language Selector](./docs/LANGUAGE_SELECTOR_UPDATE.md)** - 多語言支援
 
 ---
 
-## 🔒 Security & Privacy
+## 🎨 設計理念
 
-- ✅ **No Backend**: Everything runs in your browser
-- ✅ **No Tracking**: Zero analytics, zero cookies
-- ✅ **API Keys**: Stored locally, never sent to our servers
-- ✅ **Your Data**: Stays on your device, always
+### 字體
+- **內文**：Inter - 簡潔、現代、易讀
+- **標題**：Space Grotesk - 富未來感、幾何線條
+
+### 顏色
+- **藍色** (#3B82F6) - 分析、主要操作
+- **綠色** (#10B981) - 建議、成功
+- **紅色** (#EF4444) - 賣出操作、錯誤
+- **灰階** - 文字及邊框
+
+### UX 原則
+- **極簡**：只在需要時，顯示所需內容
+- **清晰**：標籤清楚，操作一目了然
+- **回饋**：互動時即時給予視覺回饋
+- **無障礙**：鍵盤導覽、semantic HTML
+
+---
+
+## 🔒 安全及私隱
+
+- ✅ **沒有 backend**：一切在你的瀏覽器內運行
+- ✅ **沒有追蹤**：零 analytics，零 cookies
+- ✅ **API key**：儲存於本機，絕不傳送至我們的伺服器
+- ✅ **你的資料**：永遠留在你的裝置上
 
 ---
 
 ## 🚀 Deployment
 
-### Deploy to Vercel (Recommended)
+### Deploy 至 Vercel（推薦）
 
 ```bash
-# Install Vercel CLI
+# 安裝 Vercel CLI
 npm i -g vercel
 
 # Deploy
 vercel
 ```
 
-### Build for Production
+### Production build
 
 ```bash
 npm run build
@@ -170,74 +172,74 @@ npm start
 
 ---
 
-## 🤝 Contributing
+## 🤝 參與貢獻
 
-Want to make AImySTOCKS even better? We'd love your help!
+想令 AImySTOCKS 更進一步？歡迎你的協助！
 
-1. Fork the repo
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+1. Fork 此 repo
+2. 建立 feature branch（`git checkout -b feature/amazing-feature`）
+3. Commit 你的更改（`git commit -m 'Add amazing feature'`）
+4. Push 至該 branch（`git push origin feature/amazing-feature`）
+5. 開啟 Pull Request
 
-Check out our [Implementation Guide](./docs/IMPLEMENTATION_GUIDE.md) for development tips!
+開發貼士請參閱 [Implementation Guide](./docs/IMPLEMENTATION_GUIDE.md)！
 
 ---
 
 ## 🗺️ Roadmap
 
-### Coming Soon
-- 📈 **Real-time Stock Data**: Live price updates
-- 📊 **Portfolio Charts**: Visual performance tracking
-- 🌙 **Dark Mode**: Easy on the eyes
-- 📱 **Mobile App**: Native iOS/Android
-- 🔔 **Price Alerts**: Get notified of changes
-- 📄 **Export Reports**: PDF/CSV downloads
+### 即將推出
+- 📈 **即時股票數據**：價格即時更新
+- 📊 **投資組合圖表**：以圖表追蹤表現
+- 🌙 **Dark Mode**：護眼舒適
+- 📱 **手機 app**：原生 iOS/Android
+- 🔔 **價格提示**：價格變動時通知你
+- 📄 **匯出報告**：下載 PDF/CSV
 
-### Future Ideas
-- 👥 **Social Features**: Share & compare portfolios
-- 🤖 **Advanced AI**: Sentiment analysis, predictions
-- 📰 **News Integration**: Latest market news
-- 🌐 **More Languages**: Expand to 20+ languages
+### 未來構思
+- 👥 **社交功能**：分享及比較投資組合
+- 🤖 **進階 AI**：情緒分析、預測
+- 📰 **新聞整合**：最新市場新聞
+- 🌐 **更多語言**：擴展至 20+ 種語言
 
 ---
 
 ## 📜 License
 
-MIT License - feel free to use this project however you want!
+MIT License - 你可隨意使用此項目！
 
 ---
 
-## 🙏 Acknowledgments
+## 🙏 鳴謝
 
-- **OpenAI** for ChatGPT API
-- **Google** for Gemini API
-- **xAI** for Grok API
-- **Vercel** for Next.js and hosting
-- **The Open Source Community** for amazing tools
+- **OpenAI** 提供 ChatGPT API
+- **Google** 提供 Gemini API
+- **xAI** 提供 Grok API
+- **Vercel** 提供 Next.js 及 hosting
+- **Open source 社群** 提供各種出色工具
 
 ---
 
-## 💬 Questions?
+## 💬 有疑問？
 
-- 📧 **Email**: hello@hectorchan.com
-- 🐦 **Twitter**: @yourusername
-- 💼 **LinkedIn**: your-profile
+- 📧 **電郵**：hello@hectorchan.com
+- 🐦 **Twitter**：@yourusername
+- 💼 **LinkedIn**：your-profile
 
 ---
 
 <div align="center">
 
-**Made with ❤️ and lots of ☕**
+**以 ❤️ 及大量 ☕ 製作**
 
-⭐ **Star this repo if you find it useful!** ⭐
+⭐ **若覺得此 repo 有用，請給一粒 star！** ⭐
 
-[Report Bug](https://github.com/yourusername/aimystocks/issues) · [Request Feature](https://github.com/yourusername/aimystocks/issues)
+[回報 bug](https://github.com/yourusername/aimystocks/issues) · [功能建議](https://github.com/yourusername/aimystocks/issues)
 
 </div>
 
-## Licence
+## 授權
 
-This software is licensed under the PolyForm Noncommercial License 1.0.0 - see [LICENSE](LICENSE).
+本軟件以 PolyForm Noncommercial License 1.0.0 授權，詳見 [LICENSE](LICENSE)。
 
-Commercial or business use of this software requires the prior written acknowledgement of Dawn Studio.
+如將本軟件用於商業或業務用途，須事先取得 Dawn Studio 書面確認。
