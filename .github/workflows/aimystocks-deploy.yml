@@ -1,0 +1,52 @@
+name: aimystocks-deploy
+# Deploy aimystocks (OpenNext Cloudflare Worker) with this repo's CLOUDFLARE_API_TOKEN.
+#   mode=upload  test gate: a Worker version that takes no traffic (the Worker must exist)
+#   mode=deploy  build and deploy, then check the site answers from the Worker
+# FINNHUB_API_KEY is a secret on the Worker (wrangler secret put), never in this file.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "upload = non-live version (test gate); deploy = deploy"
+        type: choice
+        options: [upload, deploy]
+        default: upload
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aimystocks-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: aimystocks-deploy (${{ inputs.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build:worker
+      - run: npx opennextjs-cloudflare "$MODE" 2>&1 | tee deploy.log
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Live check
+        if: inputs.mode == 'deploy'
+        shell: bash
+        run: |
+          url=$(grep -oE 'https://aimystocks\.[a-z0-9-]+\.workers\.dev' deploy.log | head -1)
+          [ -n "$url" ] || { echo "::error::no workers.dev URL in the deploy output"; exit 1; }
+          for path in / /stock/AAPL; do
+            curl -sSf --retry 6 --retry-delay 10 --retry-all-errors -o /dev/null "$url$path"
+            echo "$url$path OK"
+          done

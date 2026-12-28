@@ -153,14 +153,13 @@ npm run dev
 
 ## 🚀 Deployment
 
-### Deploy 至 Vercel（推薦）
+### Deploy 至 Cloudflare Workers
+
+執行 GitHub Action `aimystocks-deploy`。本機試行 Worker：
 
 ```bash
-# 安裝 Vercel CLI
-npm i -g vercel
-
-# Deploy
-vercel
+npm run build:worker
+npm run preview:worker
 ```
 
 ### Production build

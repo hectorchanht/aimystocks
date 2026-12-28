@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // aimystocks on Cloudflare Workers via OpenNext. Serves aimystocks.<account>.workers.dev.
+  "name": "aimystocks",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "assets": { "binding": "ASSETS", "directory": ".open-next/assets" }
+  // Secret, set on the Worker and never here: FINNHUB_API_KEY (/api/finnhub/quote).
+}
