@@ -20,6 +20,9 @@ export const providerAtom = atomWithStorage<ProviderId>('aimystocks-provider', '
 // The user's own API keys, one per provider. They stay in this browser.
 export const apiKeysAtom = atomWithStorage<Partial<Record<ProviderId, string>>>('aimystocks-apikeys', {});
 
+// The model picked per provider. No entry = that provider's default.
+export const modelsAtom = atomWithStorage<Partial<Record<ProviderId, string>>>('aimystocks-models', {});
+
 // The last answer, one store per provider so one never shows as another's.
 // Puter keeps the original storage key: every answer saved before the picker came from Puter.
 const answerAtom = (key: string) => atomWithStorage<AnalysisResult>(key, { analysis: '' });

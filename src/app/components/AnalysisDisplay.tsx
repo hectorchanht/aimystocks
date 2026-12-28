@@ -41,6 +41,9 @@ const formatMarkdown = (text: string): string => {
 };
 
 const AnalysisDisplay: React.FC<Props> = ({ result, provider }) => {
+  // Answers saved before the model picker carry no model: they came from the default.
+  const model = result.model ?? provider.model;
+
   if (result.error) {
     return <div className="analysis error p-4 bg-red-100 rounded my-4 text-red-700 break-words" role="alert">{provider.label} error: {result.error}</div>;
   }
@@ -104,7 +107,7 @@ const AnalysisDisplay: React.FC<Props> = ({ result, provider }) => {
           <h2 className="text-2xl font-bold">AI Analysis Report</h2>
         </div>
         <p className="-mt-4 mb-6 text-center text-sm opacity-80">
-          Answered by {provider.label}{provider.model && ` (${provider.model})`}
+          Answered by {provider.label}{model && ` (${model})`}
         </p>
         <div
           className="analysis-content leading-relaxed"

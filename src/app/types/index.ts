@@ -19,6 +19,7 @@ export interface Portfolio {
 export interface AIConfig {
   service: 'puter' | 'gemini' | 'grok' | 'chatgpt';
   apiKey: string;
+  model?: string; // The model the user picked; the provider's default when absent
   customPrompt?: string; // New: for additional context
   language?: string; // New: for analysis language
 }
@@ -28,4 +29,5 @@ export interface AnalysisResult {
   insights?: string[];
   recommendations?: string[];
   error?: string;
+  model?: string; // The model that was asked
 }

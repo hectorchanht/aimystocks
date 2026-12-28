@@ -3,8 +3,10 @@
 import React, { useState } from 'react';
 import { useAtom } from 'jotai';
 import { PROVIDERS, providerOf } from '../services/providers';
+import { useProviderModels } from '../services/useProviderModels';
 import { AIConfig } from '../types';
-import { apiKeysAtom, customPromptAtom, isAnalyzingAtom, languageAtom, providerAtom } from '../store/atoms';
+import { apiKeysAtom, customPromptAtom, isAnalyzingAtom, languageAtom, modelsAtom, providerAtom } from '../store/atoms';
+import ModelPicker from './ModelPicker';
 
 interface Props {
   onAnalyze: (config: AIConfig) => void;
@@ -31,11 +33,14 @@ const AISelector: React.FC<Props> = ({ onAnalyze }) => {
   const [language, setLanguage] = useAtom(languageAtom);
   const [picked, setPicked] = useAtom(providerAtom);
   const [apiKeys, setApiKeys] = useAtom(apiKeysAtom);
+  const [models, setModels] = useAtom(modelsAtom);
   const [keyMissing, setKeyMissing] = useState(false);
   const [isAnalyzing] = useAtom(isAnalyzingAtom);
 
   const provider = providerOf(picked);
   const apiKey = provider.keyUrl ? (apiKeys[provider.id] ?? '').trim() : '';
+  const model = models[provider.id] || provider.model;
+  const list = useProviderModels(provider, apiKey);
 
   const handleAnalyze = () => {
     if (provider.keyUrl && !apiKey) {
@@ -43,7 +48,7 @@ const AISelector: React.FC<Props> = ({ onAnalyze }) => {
       document.getElementById('apiKey')?.focus();
       return;
     }
-    onAnalyze({ service: provider.id, apiKey, customPrompt, language });
+    onAnalyze({ service: provider.id, apiKey, customPrompt, language, model });
   };
 
   return (
@@ -96,10 +101,20 @@ const AISelector: React.FC<Props> = ({ onAnalyze }) => {
             </p>
           )}
           <p id="apiKeyHelp" className="mt-1 text-xs opacity-80">
-            Saved in this browser and sent only to {provider.label}. Uses {provider.model}, billed to your account.{' '}
+            Saved in this browser and sent only to {provider.label}. Uses {model}, billed to your account.{' '}
             <a href={provider.keyUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Get a key</a>
           </p>
         </div>
+      )}
+
+      {apiKey && model && (
+        <ModelPicker
+          provider={provider}
+          list={list}
+          model={model}
+          onPick={(id) => setModels({ ...models, [provider.id]: id })}
+          disabled={isAnalyzing}
+        />
       )}
 
       <div className="w-full mb-4">

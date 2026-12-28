@@ -70,7 +70,7 @@ const analyzePortfolio = async (stocks: Stock[], config: AIConfig): Promise<Anal
   }
 
   const { service, apiKey } = config;
-  const { model } = providerOf(service);
+  const model = config.model || providerOf(service).model;
   const bearer = { headers: { Authorization: `Bearer ${apiKey}` } };
 
   try {
@@ -114,7 +114,7 @@ const analyzePortfolio = async (stocks: Stock[], config: AIConfig): Promise<Anal
         throw new Error('Unsupported AI service');
     }
     if (!text) throw new Error(`${providerOf(service).label} returned no answer. Try again.`);
-    return parseAIResponse(text);
+    return { ...parseAIResponse(text), model };
   } catch (error: unknown) {
     const message = errorText(error, apiKey);
     // The error object holds the request headers, so only the message is logged.

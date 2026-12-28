@@ -77,6 +77,7 @@ npm run dev
 
 ### 🤖 AI 分析
 - **四個 AI provider**：Puter（預設，無須 key）、ChatGPT、Gemini、Grok；各自保留最近一次答案
+- **即時 model 清單**：輸入 key 後，可選該 provider 現時提供之任何 model；清單讀取失敗時，直接顯示 provider 原文 error
 - **結構化輸出**：
   - 📝 完整詳細分析
   - 💡 重點分析（附編號並突出顯示）

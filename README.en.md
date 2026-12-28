@@ -77,6 +77,7 @@ Open [http://localhost:3000](http://localhost:3000) and start analyzing!
 
 ### 🤖 AI Analysis
 - **Four AI Providers**: Puter (default, no key), ChatGPT, Gemini, Grok; each keeps its own last answer
+- **Live Model List**: with your key entered, pick any model the provider offers today; if the list cannot load, you see the provider's own error
 - **Structured Output**:
   - 📝 Full detailed analysis
   - 💡 Key insights (numbered & highlighted)

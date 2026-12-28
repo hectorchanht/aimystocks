@@ -19,6 +19,7 @@ const typeKey = (label: RegExp) => fireEvent.change(screen.getByLabelText(label)
 
 beforeEach(() => {
   localStorage.clear();
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{"data":[]}')));
   localStorage.setItem('aimystocks-stocks', JSON.stringify([
     { id: '1', ticker: 'AAPL', quantity: 2, price: 100, date: '2026-01-02', type: 'buy' },
   ]));
