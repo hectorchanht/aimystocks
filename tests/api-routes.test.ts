@@ -5,9 +5,8 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { GET as candles } from '../src/app/api/finnhub/candles/route';
 import { GET as quote } from '../src/app/api/finnhub/quote/route';
 
-const TOKEN = 'server-token-123';
 const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>();
-const ask = (route: typeof quote, params: Record<string, string>) =>
+const ask = (route: (request: NextRequest) => Promise<Response>, params: Record<string, string>) =>
   route(new NextRequest(`http://localhost/api?${new URLSearchParams(params)}`));
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 const upstream = () => new URL(fetchMock.mock.calls[0][0]);
@@ -15,46 +14,45 @@ const upstream = () => new URL(fetchMock.mock.calls[0][0]);
 beforeEach(() => {
   fetchMock.mockReset();
   vi.stubGlobal('fetch', fetchMock);
-  vi.stubEnv('FINNHUB_API_KEY', TOKEN);
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
-afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
-test('quote: the token goes to Finnhub in a header and the quote comes back unchanged', async () => {
-  const body = { c: 200, d: 1, dp: 0.5, h: 201, l: 199, o: 199, pc: 199 };
-  fetchMock.mockResolvedValue(json(body));
+const yahooQuote = (meta: object, open: number[] = [339.94]) =>
+  json({ chart: { result: [{ meta, indicators: { quote: [{ open }] } }] } });
+const META = { regularMarketPrice: 337.33, chartPreviousClose: 339.98, regularMarketDayHigh: 340.23, regularMarketDayLow: 335.1, regularMarketTime: 1798750800 };
+
+test('quote: Yahoo\'s answer is turned into the quote shape the AI prompt reads, with no server key', async () => {
+  fetchMock.mockResolvedValue(yahooQuote(META));
   const res = await ask(quote, { symbol: 'AAPL' });
   expect(res.status).toBe(200);
-  expect(await res.json()).toEqual(body);
-  expect(upstream().host).toBe('finnhub.io');
-  expect(upstream().searchParams.get('symbol')).toBe('AAPL');
-  expect(upstream().href).not.toContain(TOKEN);
-  expect(new Headers(fetchMock.mock.calls[0][1]?.headers).get('X-Finnhub-Token')).toBe(TOKEN);
+  // What Finnhub answered for AAPL at the same moment (2026-12-31 close).
+  expect(await res.json()).toEqual({ c: 337.33, d: -2.65, dp: -0.7795, h: 340.23, l: 335.1, o: 339.94, pc: 339.98, t: 1798750800 });
+  expect(upstream().host).toBe('query1.finance.yahoo.com');
+  expect(upstream().pathname).toMatch(/\/AAPL$/);
 });
 
-test('quote: no symbol is a 400 and no server key is a 500, both without calling Finnhub', async () => {
+test('quote: no symbol is a 400 without calling Yahoo, and an unknown symbol is a 404', async () => {
   expect((await ask(quote, {})).status).toBe(400);
-  vi.stubEnv('FINNHUB_API_KEY', '');
-  const res = await ask(quote, { symbol: 'AAPL' });
-  expect(res.status).toBe(500);
-  expect((await res.json()).error).toMatch(/not configured/i);
   expect(fetchMock).not.toHaveBeenCalled();
+  fetchMock.mockResolvedValue(json({ chart: { result: null } }));
+  expect((await ask(quote, { symbol: 'NOPE' })).status).toBe(404);
 });
 
 test('quote: an upstream refusal keeps its status, and a network failure is a 500 without details', async () => {
   fetchMock.mockResolvedValueOnce(json({ error: 'limit' }, 429));
   expect((await ask(quote, { symbol: 'AAPL' })).status).toBe(429);
-  fetchMock.mockRejectedValueOnce(new Error(`connect failed ${TOKEN}`));
+  fetchMock.mockRejectedValueOnce(new Error('connect failed to 10.0.0.1'));
   const res = await ask(quote, { symbol: 'AAPL' });
   expect(res.status).toBe(500);
-  expect(await res.text()).not.toContain(TOKEN);
+  expect(await res.text()).not.toContain('10.0.0.1');
 });
 
-// KNOWN BUG: the symbol is not encoded, so "A&x=1" adds a parameter to the Finnhub call. Drop `.fails` with the fix.
-test.fails('quote: a symbol cannot add parameters to the Finnhub call', async () => {
-  fetchMock.mockResolvedValue(json({ c: 1 }));
-  await ask(quote, { symbol: 'A&x=1' });
-  expect(upstream().searchParams.get('symbol')).toBe('A&x=1');
+test('quote: a symbol cannot add parameters to the Yahoo call', async () => {
+  fetchMock.mockResolvedValue(yahooQuote(META));
+  await ask(quote, { symbol: 'A&x=1/../B' });
+  expect(upstream().pathname).toMatch(/\/chart\/A%26x%3D1%2F\.\.%2FB$/);
+  expect(upstream().searchParams.get('x')).toBeNull();
 });
 
 const RANGE = { symbol: 'AAPL', from: '100', to: '200' };

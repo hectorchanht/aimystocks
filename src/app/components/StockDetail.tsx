@@ -103,7 +103,7 @@ const StockDetail: React.FC<Props> = ({ ticker }) => {
       </div>
       <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
         <p className="text-sm text-blue-800">
-          📊 Powered by Finnhub • Showing {data.length} data points from {startDate} to {endDate}
+          📊 Data from Yahoo Finance • Showing {data.length} data points from {startDate} to {endDate}
         </p>
       </div>
       <div className="date-range flex gap-2 my-4 justify-center flex-wrap">

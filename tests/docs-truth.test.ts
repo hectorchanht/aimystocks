@@ -27,19 +27,20 @@ test('the language links between the README files work', () => {
   }
 });
 
-test('tools/README.md has no broken link, and the env scan sees the code', () => {
+test('tools/README.md has no broken link', () => {
   expect(brokenLinks('tools/README.md')).toEqual([]);
-  expect(envInCode).toContain('FINNHUB_API_KEY');
+});
+
+// True because the code reads none (2027-01-01): every upstream is keyless or uses the visitor's own key.
+test('every env var the code reads is named in the docs', () => {
+  expect(code).toContain('regularMarketPrice');
+  expect(envInCode.filter((name) => !all.includes(name))).toEqual([]);
 });
 
 // KNOWN DRIFT. Each test states what the docs should say and fails today. Drop `.fails` with the fix.
 
 test.fails('DRIFT: every relative link in the docs opens a file', () => {
   expect(DOCS.flatMap((file) => brokenLinks(file).map((link) => `${file} -> ${link}`))).toEqual([]);
-});
-
-test.fails('DRIFT: every env var the code reads is named in the docs', () => {
-  expect(envInCode.filter((name) => !all.includes(name))).toEqual([]);
 });
 
 test.fails('DRIFT: every API key the docs tell you to set is read by the code', () => {

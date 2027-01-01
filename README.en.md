@@ -154,14 +154,13 @@ Comprehensive docs for developers:
 
 ## 🚀 Deployment
 
-### Deploy to Vercel (Recommended)
+### Deploy to Cloudflare Workers
+
+Run the `aimystocks-deploy` GitHub Action. To try the Worker on your machine:
 
 ```bash
-# Install Vercel CLI
-npm i -g vercel
-
-# Deploy
-vercel
+npm run build:worker
+npm run preview:worker
 ```
 
 ### Build for Production

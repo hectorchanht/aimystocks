@@ -137,13 +137,13 @@ Focus on CURRENT market conditions and recent developments, not historical purch
   return basePrompt;
 };
 
-// Function to fetch latest market data from Finnhub
+// Function to fetch latest market data (/api/finnhub/quote, which reads Yahoo Finance)
 export const fetchMarketData = async (symbols: string[]): Promise<MarketData[]> => {
   try {
     // Note: API key is handled server-side via Next.js API routes
     // No client-side API key needed for market data fetching
 
-    // Finnhub allows 60 calls per minute for free tier, so we'll fetch sequentially
+    // The upstream rate-limits bursts, so we'll fetch sequentially
     const marketData: MarketData[] = [];
 
     for (const symbol of symbols) {

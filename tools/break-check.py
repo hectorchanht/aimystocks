@@ -13,7 +13,8 @@ import sys
 S = 'src/app/'
 # (name, file, text to find, text to put in its place)
 BREAKS = [
-('quote token header',S+'api/finnhub/quote/route.ts',"'X-Finnhub-Token': apiKey","'X-Other': apiKey"),
+('quote encode',S+'api/finnhub/quote/route.ts',"encodeURIComponent(symbol)","symbol"),
+('quote previous close',S+'api/finnhub/quote/route.ts',"price - previousClose","previousClose - price"),
 ('quote status passthrough',S+'api/finnhub/quote/route.ts',"{ status: response.status }","{ status: 200 }"),
 ('candles interval',S+'api/finnhub/candles/route.ts',"W: '1wk'","W: '1d'"),
 ('candles encode',S+'api/finnhub/candles/route.ts',"encodeURIComponent(symbol)","symbol"),
