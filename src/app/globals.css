@@ -36,9 +36,6 @@ h6 {
   font-family: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
 }
 
-select {
-  background-color: var(--background);
-}
 .rainbow-button {
   position: relative;
   overflow: hidden; /* Hide the overflow of the rotating pseudo-element */

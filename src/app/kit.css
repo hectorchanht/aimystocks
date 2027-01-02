@@ -1,0 +1,111 @@
+/* The app's colours, under the names @dawn-studio/components/bridge.css reads.
+   The app follows the phone's light or dark setting and has no data-theme, so the kit's two theme switches
+   (color-scheme and the lightness range of accent text) are set here too. */
+:root {
+  color-scheme: light;
+  --color-bg: var(--background);
+  --color-surface: var(--background);
+  --color-surface-2: #f3f4f6;
+  --color-text: var(--foreground);
+  --color-text-muted: #4b5563;
+  --color-border: var(--foreground);
+  --color-primary: #2563eb;
+  --color-focus: #2563eb;
+  --color-danger-text: #dc2626;
+  --radius-element: 0.25rem;
+  --dc-field-height: 44px;
+  --dc-label-min-l: 0;
+  --dc-label-max-l: 0.46;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-surface-2: #1f2937;
+    --color-text-muted: #d1d5db;
+    --color-primary: #3b82f6;
+    --color-focus: #60a5fa;
+    --color-danger-text: #f87171;
+    --dc-label-min-l: 0.76;
+    --dc-label-max-l: 1;
+  }
+}
+
+/* The app's label size. */
+.dc-field > label,
+.dc-group > legend {
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* The list is loading: at the end of the label's line. */
+.model-spinner {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+/* Room for the icon before the label. */
+.language-field > label {
+  padding-inline-start: 1.75rem;
+}
+
+/* AI providers: each radio is a card, two in a row on a phone and four on a wide screen. */
+.provider-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (min-width: 40rem) {
+  .provider-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.provider-cards > .dc-check {
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--dc-border);
+  border-radius: var(--dc-radius);
+}
+
+.provider-cards > .dc-check > input {
+  width: 16px;
+  height: 16px;
+  margin-top: 0.25rem;
+}
+
+.provider-cards .dc-check__label {
+  font-weight: 500;
+}
+
+.provider-cards .dc-help {
+  font-size: 0.75rem;
+}
+
+.provider-cards > .dc-check:hover,
+.provider-cards > .dc-check:has(:checked) {
+  border-color: var(--dc-accent);
+}
+
+.provider-cards > .dc-check:has(:checked) {
+  background: color-mix(in srgb, var(--dc-accent) 10%, transparent);
+}
+
+/* Buy is green and sell is red, as in the portfolio list. Dark enough for white text. */
+.trade-type > .dc-segmented__item:has(:checked) {
+  color: #fff;
+}
+
+.trade-type > .dc-segmented__item:has([value="buy"]:checked) {
+  background: #15803d;
+}
+
+.trade-type > .dc-segmented__item:has([value="sell"]:checked) {
+  background: #dc2626;
+}

@@ -106,6 +106,7 @@ npm run dev
 - **[TypeScript](https://www.typescriptlang.org/)** - Type safety 萬歲
 - **[Tailwind CSS 4](https://tailwindcss.com/)** - Utility-first styling
 - **[Jotai](https://jotai.org/)** - Atomic state management
+- **[@dawn-studio/components](https://www.npmjs.com/package/@dawn-studio/components)** - 表單控制項；app 顏色見 `src/app/kit.css`。測試：`npm run build && npm run test:browser`
 - **[Axios](https://axios-http.com/)** - 用於 AI API 的 HTTP client
 
 ---

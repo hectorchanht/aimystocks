@@ -1,5 +1,6 @@
 'use client';
 
+import { Field } from '@dawn-studio/components/react';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -107,27 +108,21 @@ const StockDetail: React.FC<Props> = ({ ticker }) => {
         </p>
       </div>
       <div className="date-range flex gap-2 my-4 justify-center flex-wrap">
-        <label className="flex flex-col">
-          Start:
-          <input
-            type="date"
-            value={startDate}
-            onChange={(e) => setStartDate(e.target.value)}
-            max={endDate}
-            className="p-2 border rounded"
-          />
-        </label>
-        <label className="flex flex-col">
-          End:
-          <input
-            type="date"
-            value={endDate}
-            onChange={(e) => setEndDate(e.target.value)}
-            min={startDate}
-            max={new Date().toISOString().split('T')[0]}
-            className="p-2 border rounded"
-          />
-        </label>
+        <Field
+          label="Start:"
+          type="date"
+          value={startDate}
+          onChange={(e) => setStartDate(e.target.value)}
+          max={endDate}
+        />
+        <Field
+          label="End:"
+          type="date"
+          value={endDate}
+          onChange={(e) => setEndDate(e.target.value)}
+          min={startDate}
+          max={new Date().toISOString().split('T')[0]}
+        />
         <button onClick={fetchData} className="btn-primary self-end">
           Update Chart
         </button>

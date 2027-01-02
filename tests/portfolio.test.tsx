@@ -21,7 +21,7 @@ test('an added stock is listed, counted, saved, and still there after a reload',
   open();
   fireEvent.click(screen.getByRole('button', { name: 'Add New Stock' }));
   fill('aapl', '2', '100.5');
-  fireEvent.click(screen.getByRole('button', { name: 'Sell' }));
+  fireEvent.click(screen.getByRole('radio', { name: 'Sell' }));
   submit();
   expect(screen.getByText('AAPL')).toBeTruthy();
   expect(total()).toContain('$201.00');

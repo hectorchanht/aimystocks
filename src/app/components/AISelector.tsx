@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Field, RadioGroup } from '@dawn-studio/components/react';
 import { useAtom } from 'jotai';
 import { PROVIDERS, providerOf } from '../services/providers';
 import { useProviderModels } from '../services/useProviderModels';
@@ -55,51 +56,35 @@ const AISelector: React.FC<Props> = ({ onAnalyze }) => {
     <div className="ai-selector my-4 flex flex-col items-center max-w-2xl mx-auto">
       <h2 className="text-xl font-bold mb-4">AI Analysis</h2>
 
-      <fieldset className="w-full mb-4" disabled={isAnalyzing}>
-        <legend className="text-sm font-medium mb-2">AI Provider</legend>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          {PROVIDERS.map((p) => (
-            <label
-              key={p.id}
-              className="flex items-start gap-2 p-3 border rounded cursor-pointer transition-colors hover:border-blue-500 has-checked:border-blue-500 has-checked:bg-blue-500/10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-500 has-disabled:cursor-not-allowed has-disabled:opacity-60"
-            >
-              <input
-                type="radio"
-                name="provider"
-                value={p.id}
-                checked={p.id === provider.id}
-                onChange={() => { setPicked(p.id); setKeyMissing(false); }}
-                className="mt-1 accent-blue-500 outline-none"
-              />
-              <span className="min-w-0">
-                <span className="block font-medium">{p.label}</span>
-                <span className="block text-xs opacity-80">{p.keyUrl ? 'Your API key' : 'No key needed'}</span>
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <div className="w-full mb-4">
+        <RadioGroup
+          className="provider-cards"
+          label="AI Provider"
+          disabled={isAnalyzing}
+          value={provider.id}
+          onChange={(id) => { setPicked(providerOf(id).id); setKeyMissing(false); }}
+          options={PROVIDERS.map((p) => ({
+            value: p.id,
+            label: p.label,
+            description: p.keyUrl ? 'Your API key' : 'No key needed',
+          }))}
+        />
+      </div>
 
       {provider.keyUrl && (
         <div className="w-full mb-4">
-          <label htmlFor="apiKey" className="text-sm font-medium mb-2 block">{provider.label} API Key</label>
-          <input
+          <Field
             id="apiKey"
+            label={`${provider.label} API Key`}
             type="password"
             autoComplete="off"
             spellCheck={false}
             value={apiKeys[provider.id] ?? ''}
             onChange={(e) => { setApiKeys({ ...apiKeys, [provider.id]: e.target.value }); setKeyMissing(false); }}
             disabled={isAnalyzing}
-            aria-invalid={keyMissing}
-            aria-describedby={keyMissing ? 'apiKeyError apiKeyHelp' : 'apiKeyHelp'}
-            className="w-full p-2 border rounded aria-invalid:border-red-500"
+            error={keyMissing ? `Enter your ${provider.label} API key to analyze with ${provider.label}.` : undefined}
+            aria-describedby="apiKeyHelp"
           />
-          {keyMissing && (
-            <p id="apiKeyError" role="alert" className="mt-1 text-sm text-red-600 dark:text-red-400">
-              Enter your {provider.label} API key to analyze with {provider.label}.
-            </p>
-          )}
           <p id="apiKeyHelp" className="mt-1 text-xs opacity-80">
             Saved in this browser and sent only to {provider.label}. Uses {model}, billed to your account.{' '}
             <a href={provider.keyUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Get a key</a>
@@ -117,35 +102,34 @@ const AISelector: React.FC<Props> = ({ onAnalyze }) => {
         />
       )}
 
-      <div className="w-full mb-4">
-        <label htmlFor="language" className="text-sm font-medium mb-2 flex items-center gap-2">
-          <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
-          </svg>
-          Analysis Language
-        </label>
-        <select
+      <div className="relative w-full mb-4">
+        <svg className="absolute top-0 left-0 w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+        </svg>
+        <Field
+          as="select"
           id="language"
+          className="language-field"
+          label="Analysis Language"
           value={language}
           onChange={(e) => setLanguage(e.target.value)}
-          className="w-full p-2 border rounded bg-white"
         >
           {LANGUAGES.map((lang) => (
             <option key={lang} value={lang}>
               {lang}
             </option>
           ))}
-        </select>
+        </Field>
       </div>
 
       <div className="w-full mb-4">
-        <label htmlFor="customPrompt" className="text-sm font-medium mb-2 block">Additional Context (Optional)</label>
-        <textarea
+        <Field
+          as="textarea"
           id="customPrompt"
+          label="Additional Context (Optional)"
           placeholder="e.g., 'Focus on long-term growth' or 'Analyze risk factors'"
           value={customPrompt}
           onChange={(e) => setCustomPrompt(e.target.value)}
-          className="w-full p-2 border rounded h-24 resize-none"
         />
       </div>
 

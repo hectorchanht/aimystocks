@@ -106,6 +106,7 @@ Built with modern, battle-tested technologies:
 - **[TypeScript](https://www.typescriptlang.org/)** - Type safety FTW
 - **[Tailwind CSS 4](https://tailwindcss.com/)** - Utility-first styling
 - **[Jotai](https://jotai.org/)** - Atomic state management
+- **[@dawn-studio/components](https://www.npmjs.com/package/@dawn-studio/components)** - Form controls; the app's colours are in `src/app/kit.css`. Test: `npm run build && npm run test:browser`
 - **[Axios](https://axios-http.com/)** - HTTP client for AI APIs
 
 ---

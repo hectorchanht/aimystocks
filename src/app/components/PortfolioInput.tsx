@@ -1,5 +1,6 @@
 'use client';
 
+import { Field, SegmentedControl } from '@dawn-studio/components/react';
 import React, { useState } from 'react';
 import { Stock, StockType } from '../types';
 
@@ -61,47 +62,38 @@ const PortfolioInput: React.FC<Props> = ({ onAddStock }) => {
 
       {isExpanded && (
         <form onSubmit={handleSubmit} className="portfolio-input flex flex-col gap-4 mt-4 p-4 border rounded-lg shadow-sm">
-      <div className="flex flex-col gap-1">
-        <label htmlFor="ticker" className="text-sm font-medium">Ticker Symbol</label>
-        <input 
-          id="ticker"
-          type="text" 
-          placeholder="e.g., AAPL" 
-          value={ticker} 
-          onChange={(e) => setTicker(e.target.value)} 
-          required 
-          className="p-2 border rounded" 
-        />
-      </div>
+      <Field
+        id="ticker"
+        label="Ticker Symbol"
+        type="text"
+        placeholder="e.g., AAPL"
+        value={ticker}
+        onChange={(e) => setTicker(e.target.value)}
+        required
+      />
       
-      <div className="flex flex-col gap-1">
-        <label htmlFor="quantity" className="text-sm font-medium">Quantity</label>
-        <input 
-          id="quantity"
-          type="number" 
-          placeholder="Number of shares" 
-          value={quantity} 
-          onChange={(e) => setQuantity(Number(e.target.value))} 
-          required 
-          min="1" 
-          className="p-2 border rounded" 
-        />
-      </div>
+      <Field
+        id="quantity"
+        label="Quantity"
+        type="number"
+        placeholder="Number of shares"
+        value={quantity}
+        onChange={(e) => setQuantity(Number(e.target.value))}
+        required
+        min="1"
+      />
       
-      <div className="flex flex-col gap-1">
-        <label htmlFor="price" className="text-sm font-medium">Price per Share</label>
-        <input 
-          id="price"
-          type="number" 
-          placeholder="Price in USD" 
-          value={price} 
-          onChange={(e) => setPrice(Number(e.target.value))} 
-          required 
-          min="0" 
-          step="0.01" 
-          className="p-2 border rounded" 
-        />
-      </div>
+      <Field
+        id="price"
+        label="Price per Share"
+        type="number"
+        placeholder="Price in USD"
+        value={price}
+        onChange={(e) => setPrice(Number(e.target.value))}
+        required
+        min="0"
+        step="0.01"
+      />
       
       {/* <div className="flex flex-col gap-1">
         <label htmlFor="date" className="text-sm font-medium">Transaction Date</label>
@@ -116,31 +108,17 @@ const PortfolioInput: React.FC<Props> = ({ onAddStock }) => {
       </div> */}
       
       <div className="flex flex-col gap-1">
-        <label className="text-sm font-medium">Transaction Type</label>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => setType(StockType.Buy)}
-            className={`flex-1 p-2 border rounded transition-colors ${
-              type === StockType.Buy
-                ? 'bg-green-500 text-white border-green-500'
-                : 'bg-white text-gray-700 border-gray-300 hover:border-green-500'
-            }`}
-          >
-            Buy
-          </button>
-          <button
-            type="button"
-            onClick={() => setType(StockType.Sell)}
-            className={`flex-1 p-2 border rounded transition-colors ${
-              type === StockType.Sell
-                ? 'bg-red-500 text-white border-red-500'
-                : 'bg-white text-gray-700 border-gray-300 hover:border-red-500'
-            }`}
-          >
-            Sell
-          </button>
-        </div>
+        <span className="text-sm font-medium" aria-hidden="true">Transaction Type</span>
+        <SegmentedControl
+          className="trade-type"
+          label="Transaction Type"
+          value={type}
+          onChange={(value) => setType(value as StockType)}
+          options={[
+            { value: StockType.Buy, label: 'Buy' },
+            { value: StockType.Sell, label: 'Sell' },
+          ]}
+        />
       </div>
       
       <button type="submit" className="p-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors">

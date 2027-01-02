@@ -104,11 +104,11 @@ test('a spinner shows while the list loads, and no list is asked for without a k
   let answer!: (r: Response) => void;
   fetchMock.mockImplementation(() => new Promise((resolve) => { answer = resolve; }));
   fireEvent.change(screen.getByLabelText(/^\w+ API Key$/), { target: { value: KEY } });
-  expect(picker().parentElement!.querySelector('.animate-spin')).toBeTruthy();
+  expect(picker().closest('.dc-field')!.parentElement!.querySelector('.dc-spinner')).toBeTruthy();
   await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1), { timeout: 3000 });
   answer(list('grok-4.7'));
   await settled();
-  expect(picker().parentElement!.querySelector('.animate-spin')).toBeNull();
+  expect(picker().closest('.dc-field')!.parentElement!.querySelector('.dc-spinner')).toBeNull();
 });
 
 test('a slow answer for one provider never shows under another', async () => {

@@ -44,6 +44,9 @@ BREAKS = [
 ('puter script tag',S+'layout.tsx','<script src="https://js.puter.com/v2/" async></script>',''),
 ('back button',S+'components/StockDetail.tsx',"window.history.back()","void 0"),
 ('markdown headings',S+'components/AnalysisDisplay.tsx',"/^## (.*$)/gim","/^@@ (.*$)/gim"),
+('buy or sell',S+'components/PortfolioInput.tsx',"setType(value as StockType)","void 0"),
+('provider pick',S+'components/AISelector.tsx',"setPicked(providerOf(id).id)","void 0"),
+('model spinner',S+'components/ModelPicker.tsx',"list.loading && <Spinner","false && <Spinner"),
 ]
 
 
