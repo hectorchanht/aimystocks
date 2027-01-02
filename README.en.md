@@ -157,6 +157,8 @@ Comprehensive docs for developers:
 
 ### Deploy to Cloudflare Workers
 
+Live at <https://aimystock.moneyrate.lol>.
+
 Run the `aimystocks-deploy` GitHub Action. To try the Worker on your machine:
 
 ```bash
@@ -216,7 +218,7 @@ MIT License - feel free to use this project however you want!
 - **OpenAI** for ChatGPT API
 - **Google** for Gemini API
 - **xAI** for Grok API
-- **Vercel** for Next.js and hosting
+- **Vercel** for Next.js
 - **The Open Source Community** for amazing tools
 
 ---

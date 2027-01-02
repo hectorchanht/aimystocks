@@ -1,12 +1,15 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  // aimystocks on Cloudflare Workers via OpenNext. Serves aimystocks.<account>.workers.dev.
+  // aimystocks on Cloudflare Workers via OpenNext. Serves the custom domain below and aimystocks.<account>.workers.dev.
   "name": "aimystocks",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-07-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "observability": { "enabled": true },
   "workers_dev": true,
+  // A deploy detaches a custom domain that is not listed here.
+  // It was on Vercel until 2027-01-02: CNAME ab065dd4fef5414b.vercel-dns-017.com, not proxied.
+  "routes": [{ "pattern": "aimystock.moneyrate.lol", "custom_domain": true }],
   "assets": { "binding": "ASSETS", "directory": ".open-next/assets" }
   // The Worker needs no secret: quotes and candles come from Yahoo Finance without a key.
 }

@@ -157,6 +157,8 @@ npm run dev
 
 ### Deploy 至 Cloudflare Workers
 
+Live：<https://aimystock.moneyrate.lol>
+
 執行 GitHub Action `aimystocks-deploy`。本機試行 Worker：
 
 ```bash
@@ -216,7 +218,7 @@ MIT License - 你可隨意使用此項目！
 - **OpenAI** 提供 ChatGPT API
 - **Google** 提供 Gemini API
 - **xAI** 提供 Grok API
-- **Vercel** 提供 Next.js 及 hosting
+- **Vercel** 提供 Next.js
 - **Open source 社群** 提供各種出色工具
 
 ---

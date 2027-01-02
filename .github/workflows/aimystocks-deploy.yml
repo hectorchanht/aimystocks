@@ -50,3 +50,13 @@ jobs:
             curl -sSf --retry 6 --retry-delay 10 --retry-all-errors -o /dev/null "$url$path"
             echo "$url$path OK"
           done
+          # The public host must answer from the Worker. A new custom domain needs a few minutes for DNS.
+          site=https://aimystock.moneyrate.lol
+          for try in $(seq 1 30); do
+            if headers=$(curl -sSf -D - -o /dev/null "$site/stock/AAPL?deploy=$GITHUB_RUN_ID-$try") \
+              && grep -qi '^x-opennext:' <<<"$headers" && ! grep -qi '^x-vercel-id:' <<<"$headers"; then
+              echo "$site OK (cloudflare)"; exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$site does not answer from the Worker"; exit 1
