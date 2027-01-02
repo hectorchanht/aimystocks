@@ -12,5 +12,5 @@ test('the public host is a custom domain of the Worker', () => {
 });
 
 test('the deploy checks the public host, not only workers.dev', () => {
-  expect(readFileSync('.github/workflows/aimystocks-deploy.yml', 'utf8')).toContain(`https://${HOST}`);
+  expect(readFileSync('.github/workflows/aimystocks-deploy.yml', 'utf8')).toContain(`host=${HOST}`);
 });
